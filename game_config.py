@@ -2,7 +2,7 @@
 #
 # Scene fields:
 #   title        name displayed under the picture
-#   image        main picture
+#   image        picture, used only if the scene has no drawing in ascii_art.SCENES
 #   audio        narration (optional)
 #   lead         beginning of the story, always visible
 #   rest         remaining part of the story, folded on phones (optional)

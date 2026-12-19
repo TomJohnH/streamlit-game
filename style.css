@@ -210,3 +210,191 @@ audio {
         font-size: 16px;
     }
 }
+
+/* ---------- ascii art (ascii_art.py) ---------- */
+
+.ascii-frame {
+    container-type: inline-size;
+    background: radial-gradient(circle at 50% 45%, #1d1b33, #0b0b14 75%);
+    border: 1px solid #5b488b;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* 44 characters, each 0.6em wide, fill the whole frame */
+.ascii {
+    position: relative;
+    width: 44ch;
+    height: 17.6em;
+    margin: 0 auto;
+    font-family: "Source Code Pro", monospace;
+    font-size: 14px;
+    font-size: 3.7cqw;
+    line-height: 1.1;
+    user-select: none;
+}
+
+.ascii pre {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+    white-space: pre;
+    font: inherit;
+    font-weight: 600;
+}
+
+.layer-group {
+    position: absolute;
+    inset: 0;
+}
+
+/* sheep */
+.ascii .wool { color: #f1ecdf; text-shadow: 0 0 8px #b9a7ea88; }
+/* filling, darker than the outline */
+.ascii .curls { color: #a39c8c; }
+.ascii .matrix { color: #3d7f86; font-weight: 400; }
+.ascii .sheep-eyes { color: #8fd3ff; }
+.ascii .sheep-eyes.annoyed { color: #ffc861; }
+.ascii .sheep-eyes.angry { color: #ff5a4f; text-shadow: 0 0 8px #ff5a4f; }
+.ascii .sheep-mouth { color: #f2a7b5; }
+.ascii .sheep-mouth.teeth,
+.ascii .sheep-mouth.bite { color: #fff; }
+.ascii .grass { color: #6fbf5f; }
+.ascii .ground { color: #3f7a3a; }
+.ascii .firefly { color: #ffe9a0; text-shadow: 0 0 6px #ffe9a0; animation: twinkle 3s infinite; }
+.ascii .coin { color: #ffd54a; text-shadow: 0 0 6px #ffd54a; opacity: 0; animation: rise 1.2s ease-out; }
+.ascii .eyes-closed { opacity: 0; animation: blink-closed 4s steps(1) infinite; }
+.ascii .eyes-open { animation: blink-open 4s steps(1) infinite; }
+.ascii .sheep-mouth.calm { animation: chew 1.2s steps(2) infinite; }
+.ascii .grass-a { animation: blink-open 1.6s steps(1) infinite; animation-name: sway-a; }
+.ascii .grass-b { opacity: 0; animation: sway-b 1.6s steps(1) infinite; }
+
+/* dragon */
+.ascii .scales {
+    color: #7fd8c4;
+    background: linear-gradient(100deg, #9a7bff, #54d6c0 50%, #9a7bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.ascii .dragon-eyes { color: #ffcf3f; text-shadow: 0 0 10px #ff9d00; animation: glow 2.5s infinite; }
+.ascii .dragon-eyes.off { color: #777; text-shadow: none; animation: none; }
+.ascii .synapses { color: #3a3560; }
+.ascii .neuron { color: #ff7bd5; text-shadow: 0 0 8px #ff7bd5; animation: twinkle 2.4s infinite; }
+.ascii .neuron.off { color: #444; text-shadow: none; animation: none; }
+.ascii .jaw { animation: jaw 3s ease-in-out infinite; }
+.ascii .jaw-opens { animation: fire-hides 1.4s steps(1); animation-delay: 0.5s !important; }
+.ascii .fire { opacity: 0; color: #ff8a2b; text-shadow: 0 0 10px #ff3d00; animation: fire 1.4s steps(1); animation-delay: 0.5s !important; }
+.ascii .slash { opacity: 0; color: #fff; text-shadow: 0 0 8px #fff; animation: flash 0.45s; }
+.ascii .magic { opacity: 0; color: #d79bff; text-shadow: 0 0 10px #d79bff; animation: burst 0.9s; }
+.ascii .dead { filter: grayscale(1) brightness(0.6); }
+
+/* forest, path */
+.ascii .moon { color: #fff3c4; text-shadow: 0 0 12px #fff3c4; }
+.ascii .tree { color: #4fae6a; transform-origin: bottom; animation: sway 5s ease-in-out infinite; }
+.ascii .tree.far { color: #2b6650; }
+.ascii .trunk { color: #8a6546; }
+.ascii .trunk.far { color: #4d4038; }
+.ascii .wood { color: #c08a55; }
+.ascii .path { color: #b59f7a; }
+.ascii .leaves { color: #3f8f58; }
+.ascii .leaf { color: #9ccf5a; opacity: 0; animation: fall 6s linear infinite; }
+.ascii .wisp { color: #d79bff; text-shadow: 0 0 12px #d79bff; animation: twinkle 2s infinite; }
+.ascii .shadow { color: #6a5f9c; opacity: 0; animation: dart 7s ease-in infinite; }
+.ascii .eyes-in-dark { color: #ffcf3f; opacity: 0; animation: peek 5s steps(1) infinite; }
+
+/* cave */
+.ascii .rock { color: #9590ad; }
+.ascii .ground-rock { color: #5b5672; }
+.ascii .glimmer { color: #ffe9a0; text-shadow: 0 0 12px #ffe9a0; animation: twinkle 3s infinite; }
+.ascii .drip { color: #8fd3ff; opacity: 0; animation: drip 3s ease-in infinite; }
+.ascii .abyss { color: #ff5a4f; text-shadow: 0 0 10px #ff5a4f; opacity: 0; animation: abyss 9s ease-in-out infinite; }
+.ascii .bat { color: #b9a7ea; opacity: 0; animation: bat 9s linear infinite; }
+
+/* campfire */
+.ascii .speech { color: #d8d3ee; }
+.ascii .manager { color: #7fb0e6; }
+.ascii .manager-eyes { color: #fff; }
+.ascii .flame { color: #ff8a2b; text-shadow: 0 0 12px #ff3d00; animation-duration: 0.5s; }
+.ascii .flame-b { color: #ffc23f; }
+.ascii .spark { color: #ffd23f; opacity: 0; animation: rise 2s ease-out infinite; }
+.ascii .blade { color: #e6f1ff; text-shadow: 0 0 8px #8fd3ff; }
+.ascii .hilt { color: #ffd54a; }
+.ascii .sword { animation: glint 3s infinite; }
+.ascii .sword.taken { opacity: 0; animation: take 1.4s ease-in; }
+
+/* elf */
+.ascii .hair { color: #e8603c; text-shadow: 0 0 8px #e8603c66; }
+.ascii .skin { color: #f3cfae; }
+.ascii .dress { color: #5fbf8a; }
+.ascii .tiara { color: #7ff0ff; text-shadow: 0 0 8px #7ff0ff; }
+.ascii .elf-eyes { color: #5cc3ff; text-shadow: 0 0 8px #5cc3ff; }
+.ascii .lips { color: #ff8fa0; }
+.ascii .rune { color: #d79bff; text-shadow: 0 0 8px #d79bff; opacity: 0; animation: rise 4s ease-out infinite; }
+.ascii .heart { color: #ff7b9c; opacity: 0; animation: rise 1.6s ease-out; }
+
+/* library */
+.ascii .book-0 { color: #e0705f; }
+.ascii .book-1 { color: #5fa8e0; }
+.ascii .book-2 { color: #e0c05f; }
+.ascii .book-3 { color: #7fc07a; }
+.ascii .open-book { color: #f1ecdf; }
+.ascii .book-title { color: #ffe9a0; text-shadow: 0 0 10px #ffcf3f; }
+.ascii .rays { color: #ffcf3f; animation: twinkle 2.5s infinite; }
+
+/* movement of the whole character */
+.breathe { animation: breathe 3s ease-in-out infinite; }
+.bounce { animation: bounce 0.5s ease-out 2; }
+.lunge { animation: lunge 0.9s ease-out; }
+.shake { animation: shake 0.5s linear; }
+
+@keyframes sway { 0%, 100% { transform: skewX(-1.5deg); } 50% { transform: skewX(1.5deg); } }
+@keyframes fall { 0% { opacity: 0; } 10%, 80% { opacity: 1; } 100% { opacity: 0; transform: translate(3em, 11em) rotate(200deg); } }
+@keyframes dart { 0%, 60% { opacity: 0; transform: none; } 66%, 74% { opacity: 1; } 80%, 100% { opacity: 0; transform: translateX(13em); } }
+@keyframes peek { 45%, 60%, 64% { opacity: 1; } 62%, 80% { opacity: 0; } }
+@keyframes drip { 0% { opacity: 1; } 70%, 100% { opacity: 0; transform: translateY(8em); } }
+@keyframes abyss { 0%, 45% { opacity: 0; transform: scaleY(0.1); } 55%, 85% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: scaleY(0.1); } }
+@keyframes bat {
+    0% { opacity: 0; transform: translate(-3em, 4em) scale(0.5); }
+    8%, 30% { opacity: 1; }
+    15% { transform: translate(2em, 1em) scale(0.8); }
+    40%, 100% { opacity: 0; transform: translate(-1em, -1em) scale(1.8); }
+}
+@keyframes glint { 50% { filter: brightness(1.5); } }
+@keyframes take { 0% { opacity: 1; } 60% { opacity: 1; transform: translateY(-2em); filter: brightness(2); } 100% { opacity: 0; transform: translateY(-5em); } }
+@keyframes breathe { 50% { transform: translateY(0.2em); } }
+@keyframes bounce { 40% { transform: translateY(-0.6em) scale(1.02); } }
+@keyframes lunge { 25% { transform: scale(0.9); } 45%, 65% { transform: scale(1.6); } }
+@keyframes shake {
+    0%, 100% { transform: none; filter: none; }
+    20%, 60% { transform: translateX(-0.6em); filter: brightness(2) saturate(0.4); }
+    40%, 80% { transform: translateX(0.6em); filter: none; }
+}
+@keyframes twinkle { 50% { opacity: 0.25; } }
+@keyframes glow { 50% { text-shadow: 0 0 3px #ff9d00; } }
+@keyframes chew { 50% { transform: translateX(0.3em); } }
+@keyframes jaw { 50% { transform: translateY(0.35em); } }
+@keyframes rise { 0% { opacity: 1; } 100% { opacity: 0; transform: translateY(-5em); } }
+@keyframes blink-open { 92% { opacity: 0; } }
+@keyframes blink-closed { 92% { opacity: 1; } }
+@keyframes sway-a { 50% { opacity: 0; } }
+@keyframes sway-b { 50% { opacity: 1; } }
+@keyframes flash { 30% { opacity: 1; } }
+@keyframes burst { 40% { opacity: 1; transform: scale(1.8); } }
+@keyframes fire-hides { 0% { opacity: 0; } 99% { opacity: 1; } }
+@keyframes fire {
+    0%, 30%, 60% { opacity: 1; transform: none; }
+    15%, 45%, 75% { opacity: 1; transform: translateX(0.6em); color: #ffd23f; }
+    99% { opacity: 0; }
+}
+
+/* people who turned animations off in their system get a still picture */
+@media (prefers-reduced-motion: reduce) {
+    .ascii *,
+    .layer-group {
+        animation: none !important;
+    }
+}

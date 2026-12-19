@@ -25,6 +25,7 @@ def new_game():
         dragon_hp=cfg.DRAGON_HP,
         game_over=False,
         messages=[],
+        effects=[],
     )
 
 
@@ -51,6 +52,11 @@ def say(text, kind="info"):
     st.session_state["messages"].append((kind, text))
 
 
+def play(effect):
+    """Queue a short animation of the picture, see ascii_art.py."""
+    st.session_state["effects"].append(effect)
+
+
 def hurt(amount):
     st.session_state.health = max(0, st.session_state.health - amount)
     if st.session_state.health == 0:
@@ -72,6 +78,7 @@ def move_to(scene_id):
                 "You don't have anything to defend yourself.",
                 "error",
             )
+            play("fire")
             hurt(state.health)
         elif state.dragon_hp > 0:
             say("Fortunately you have a sword so you can defend yourself from the dragon! Do you wanna fight it?")
@@ -88,14 +95,17 @@ def pet_sheep():
     state = st.session_state
     state.sheep_anger += 1
     anger = state.sheep_anger
+    play("pet")
 
     if anger <= cfg.SHEEP_PATIENCE:
         gold = random.randint(*cfg.SHEEP_GOLD)
         state.gold += gold
+        play("coins")
         say(f"Sheep goes: streeeeaaamlit and gives you {gold} coins", "success")
 
     if anger == cfg.SHEEP_PATIENCE:
         say(f"Sheep has enough of pets and bites your arm off. You lose {cfg.SHEEP_BITE} HP!", "error")
+        play("bite")
         hurt(cfg.SHEEP_BITE)
     elif anger == cfg.SHEEP_PATIENCE - 1:
         say("Sheep is really annoyed and shows its teeth. One more pet may be too much.", "warning")
@@ -124,6 +134,7 @@ def buy_sword():
     else:
         state.gold -= cfg.SWORD_PRICE
         state.sword = True
+        play("sword")
         say("Acquired sword!", "success")
 
 
@@ -134,12 +145,14 @@ def fight_dragon():
         return
 
     damage = random.randint(*cfg.PLAYER_DAMAGE)
+    play("hit")
     say(f"Your matrix multiplication skills are better than dragon's. Dragon loses {damage} HP", "success")
 
     if state.elf_companion and state.mana >= cfg.ELF_MANA_COST:
         magic = random.randint(*cfg.ELF_DAMAGE)
         state.mana -= cfg.ELF_MANA_COST
         damage += magic
+        play("magic")
         say(f"Sorceress turns {cfg.ELF_MANA_COST} of your mana into a spell. Dragon loses {magic} HP more", "success")
 
     state.dragon_hp = max(0, state.dragon_hp - damage)
@@ -152,6 +165,7 @@ def fight_dragon():
         return
 
     damage = random.randint(*cfg.DRAGON_DAMAGE)
+    play("fire")
     if damage:
         say(f"Dragon hits you back and you lose {damage} HP", "error")
         hurt(damage)
@@ -171,6 +185,7 @@ def accept_elf():
         say("She is already in your party.")
     else:
         st.session_state.elf_companion = True
+        play("joined")
         say("Elf sorceress joined the party! She will use your mana to help you in a fight.", "success")
 
 
@@ -214,6 +229,7 @@ def run_action(scene_id, action):
         return
     state["counter"] += 1
     state["messages"] = []
+    state["effects"] = []
     if "goto" in action:
         move_to(action["goto"])
     else:
@@ -236,6 +252,7 @@ def run_command(scene_id, input_key):
 
     st.session_state["counter"] += 1
     st.session_state["messages"] = []
+    st.session_state["effects"] = []
     options = ", ".join(action["id"] for action in visible_actions())
     if command == "help":
         say(f"Potential actions: {options}")

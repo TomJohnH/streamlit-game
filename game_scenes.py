@@ -3,6 +3,7 @@ import html
 
 import streamlit as st
 
+import ascii_art
 import game_config as cfg
 import game_def
 
@@ -125,7 +126,10 @@ def draw_scene():
     col1, col2 = st.columns(2, gap="medium")
     with col1:
         with st.container(key="picture"):
-            st.image(scene["image"], use_container_width=True)
+            if scene_id in ascii_art.SCENES:
+                st.html(ascii_art.picture(scene_id))
+            else:
+                st.image(scene["image"], use_container_width=True)
             st.caption(scene["title"])
 
     with col2:
