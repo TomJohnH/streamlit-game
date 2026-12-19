@@ -1,7 +1,7 @@
 # All scene texts and actions live here. To add a room, add an entry to SCENES.
 #
 # Scene fields:
-#   title        name displayed under the picture
+#   title        name displayed above the story
 #   image        picture, used only if the scene has no drawing in ascii_art.SCENES
 #   audio        narration (optional)
 #   lead         beginning of the story, always visible

@@ -64,6 +64,12 @@ h1 {
     margin-top: 24px;
 }
 
+.scene-title {
+    margin-bottom: 0.5rem;
+    color: #b9a7ea;
+    font-weight: 700;
+}
+
 .fantasy-container p {
     text-shadow: 0 0 3px #999;
     margin: 0;
@@ -180,16 +186,6 @@ audio {
 @media (max-width: 640px) {
     .stMainBlockContainer {
         padding: 4rem 1rem 2rem;
-    }
-
-    .st-key-picture img {
-        height: 22vh;
-        object-fit: cover;
-    }
-
-    /* picture title is not worth the space */
-    .st-key-picture [data-testid="stCaptionContainer"] {
-        display: none;
     }
 
     .fantasy-container {

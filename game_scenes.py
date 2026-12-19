@@ -56,7 +56,8 @@ def story(scene, returning):
             # full text on computers, "read more" on phones - switched in style.css
             body += f'<p class="rest-desktop">{scene["rest"]}</p>'
             body += f'<details class="rest-phone"><summary>Read more</summary><p>{scene["rest"]}</p></details>'
-    st.markdown(f'<div class="fantasy-container">{cat}{body}</div>', unsafe_allow_html=True)
+    title = f'<div class="scene-title">{scene["title"]}</div>'
+    st.markdown(f'<div class="fantasy-container">{cat}{title}{body}</div>', unsafe_allow_html=True)
 
 
 def dragon_health():
@@ -122,34 +123,33 @@ def draw_scene():
 
     status_bar()
 
-    # on phones columns are stacked: picture, story, messages, buttons
+    # on phones the right column goes below the left one
     col1, col2 = st.columns(2, gap="medium")
     with col1:
-        with st.container(key="picture"):
-            if scene_id in ascii_art.SCENES:
-                st.html(ascii_art.picture(scene_id))
-            else:
-                st.image(scene["image"], use_container_width=True)
-            st.caption(scene["title"])
+        if scene_id in ascii_art.SCENES:
+            st.html(ascii_art.picture(scene_id))
+        else:
+            st.image(scene["image"], use_container_width=True)
+
+        if scene_id == "dragonScene" and state.sword:
+            dragon_health()
+
+        if state.game_over:
+            messages()
+            st.error("Unfortunately this is where your adventure ends. But could you have done something differently?")
+            st.button("🔄 Try again", on_click=game_def.restart, type="primary", use_container_width=True)
+        else:
+            # messages are below the buttons, so the buttons never move
+            action_buttons(scene_id)
+            messages()
 
     with col2:
         story(scene, returning)
-        if scene_id == "dragonScene" and state.sword:
-            dragon_health()
-        messages()
-
-        if state.game_over:
-            st.error("Unfortunately this is where your adventure ends. But could you have done something differently?")
-            st.button("🔄 Try again", on_click=game_def.restart, type="primary", use_container_width=True)
-            return
-
-        action_buttons(scene_id)
         if scene_id == "libraryScene":
             st.snow()
             game_credits()
-            return
-
-        command_input(scene_id)
-        audio = scene.get("return_audio") if returning else scene.get("audio")
-        if audio:
-            st.audio(audio, format="audio/mpeg")
+        elif not state.game_over:
+            command_input(scene_id)
+            audio = scene.get("return_audio") if returning else scene.get("audio")
+            if audio:
+                st.audio(audio, format="audio/mpeg")
