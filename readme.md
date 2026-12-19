@@ -10,6 +10,13 @@ In the StreamlitLand, magic and technology coexist in a delicate balance. The pl
 
 ## Change log:
 
+19.12.2026
+- every action has a button, typing commands is optional
+- new layout for phones and computers
+- you can lose a fight, and play again after the end
+- elf sorceress helps in the dragon fight and uses mana
+- all texts and actions moved to game_config.py
+
 18.03.2024
 - updated viusals
 

@@ -1,20 +1,13 @@
-.fantasy-container {
-    position: relative;
-    background-color: #21212f;
-    color: #fff;
-    padding: 20px;
-    border-radius: 5px;
-    border-top: 3px solid #5b488b;
-    /* box-shadow: 0 0 5px #999; */
-    font-family: Arial, Helvetica, sans-serif;
-    margin-bottom: 10px;
+/* ---------- page ---------- */
 
+.stMainBlockContainer {
+    max-width: 1100px;
+    padding-top: 4rem;
+    padding-bottom: 2rem;
 }
 
-.fantasy-container p {
-    text-shadow: 0 0 3px #999;
-    margin: 0px;
-    font-size: 1rem;
+footer {
+    visibility: hidden;
 }
 
 h1 {
@@ -25,38 +18,73 @@ h1 {
     padding: 20px;
     font-family: sans-serif;
     font-size: 2rem;
-    /* text-shadow: 2px 2px 10px #666; */
 }
 
-/* This probably can be deleted */
-.st-cp,
-.st-co,
-.st-at,
-.st-f4,
-.st-f7 {
-    background-color: #2b2a3a;
+/* ---------- player stats, always visible ---------- */
+
+/* the wrapper has to be sticky, the container itself has no room to move */
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-status) {
+    position: sticky;
+    top: 3.75rem;
+    z-index: 100;
+}
+
+.status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    padding: 8px 16px;
+    background-color: #21212f;
+    color: #fff;
+    border: 1px solid #5b488b;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.status-bar span {
+    white-space: nowrap;
+}
+
+/* streamlit pulls the next element up after every markdown, our boxes need the gap */
+[data-testid="stMarkdownContainer"]:has(> .status-bar, > .fantasy-container, > .enemy) {
+    margin-bottom: 0;
+}
+
+/* ---------- story ---------- */
+
+.fantasy-container {
+    position: relative;
+    background-color: #21212f;
+    color: #fff;
+    padding: 20px;
+    border-radius: 5px;
     border-top: 3px solid #5b488b;
+    font-family: Arial, Helvetica, sans-serif;
+    /* space for the cat */
+    margin-top: 24px;
 }
 
-div[role="alert"] {
-    background-color: #2b2a3a;
-    border-top: 3px solid #5b488b;
+.fantasy-container p {
+    text-shadow: 0 0 3px #999;
+    margin: 0;
+    font-size: 1rem;
 }
 
-.st-cm,
-.st-cl,
-.st-ck,
-.st-cj {
-    border-color: #5b488b;
+.fantasy-container p + p {
+    margin-top: 0.75rem;
 }
 
-/* @media (max-width:600px) {
-    img {
-        display: none;
-    }
-} */
+.rest-phone {
+    display: none;
+}
 
+.rest-phone summary {
+    cursor: pointer;
+    padding: 10px 0;
+    color: #b9a7ea;
+}
 
+/* the cat */
 img.image {
     position: absolute;
     top: -46px;
@@ -65,9 +93,7 @@ img.image {
 }
 
 img.image:hover {
-    animation-duration: 2s;
-    animation-name: cat_anim;
-    animation-fill-mode: forwards;
+    animation: cat_anim 2s forwards;
 }
 
 @keyframes cat_anim {
@@ -80,77 +106,107 @@ img.image:hover {
     }
 }
 
-.bpad {
-    padding-left: 10px;
-    position: fixed;
-    margin-left: 1%;
-    margin-right: 1%;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    /* max-height: 46px; */
-    /* background-color: #0e1117; */
-    color: #ccc;
-    /* width: 100%; */
-    overflow: auto;
-    font-family: monospace;
-    text-align: center;
-    justify-content: center;
-    display: flex;
+/* ---------- dragon health ---------- */
+
+.enemy {
+    color: #fff;
+    font-weight: 600;
 }
 
-.coffee_btn {
-    justify-content: center;
-    margin: 0px;
-    border: solid 2px;
-    background-color: #0e1117;
-
-    border-radius: 10px 10px 0 0;
-    border-color: #21212f;
-    width: fit-content;
-    padding: 0.425rem;
-
+.enemy-bar {
+    height: 10px;
+    margin-top: 4px;
+    background-color: #21212f;
+    border-radius: 5px;
+    overflow: hidden;
 }
 
-
-.coffee_btn:hover {
-    animation-duration: 2s;
-    animation-name: pulse;
-    animation-fill-mode: forwards;
-    /* background-color: white; */
+.enemy-bar div {
+    height: 100%;
+    background-color: #c0392b;
+    transition: width 0.4s;
 }
 
+/* ---------- messages, buttons, input ---------- */
 
-@keyframes pulse {
-    from {
-        border-color: #21212f;
-    }
+.st-key-messages {
+    gap: 0.5rem;
+}
 
-    to {
-        border-color: #5b488b;
-    }
+.st-key-messages [data-testid="stAlertContainer"] {
+    padding: 10px 14px;
+}
+
+/* two buttons in a row, also on phones */
+.st-key-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.st-key-actions > *,
+.st-key-actions .stButton {
+    width: 100% !important;
+}
+
+/* last button fills the row if there is an odd number of them */
+.st-key-actions > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+/* default colour of a pressed button is too dark to read */
+.stButton button:hover,
+.stButton button:focus,
+.stButton button:active {
+    color: #fff !important;
+    border-color: #9a82d8;
+}
+
+.stButton button,
+.stFormSubmitButton button {
+    min-height: 48px;
+    border: 2px solid #5b488b;
+    border-radius: 8px;
+    touch-action: manipulation;
 }
 
 audio {
-    max-height: 20px;
+    height: 40px;
+    color-scheme: dark;
 }
 
-audio::-webkit-media-controls-panel,
-audio::-webkit-media-controls-enclosure {
-    background-color: #21212f;
-    box-shadow: none;
-}
+/* ---------- phones ---------- */
 
-audio::-webkit-media-controls-time-remaining-display,
-audio::-webkit-media-controls-current-time-display {
-    /* color: black;
-    box-shadow: none;
-    background-color: #9c9d9f; */
-    /* text-shadow: none; */
-}
+@media (max-width: 640px) {
+    .stMainBlockContainer {
+        padding: 4rem 1rem 2rem;
+    }
 
+    .st-key-picture img {
+        height: 22vh;
+        object-fit: cover;
+    }
 
-audio::-webkit-media-controls-play-button,
-audio::-webkit-media-controls-timeline {
-    /* background: white; */
+    /* picture title is not worth the space */
+    .st-key-picture [data-testid="stCaptionContainer"] {
+        display: none;
+    }
+
+    .fantasy-container {
+        margin-top: 12px;
+        padding: 14px 16px;
+    }
+
+    .rest-desktop {
+        display: none;
+    }
+
+    .rest-phone {
+        display: block;
+    }
+
+    /* smaller font makes iPhones zoom in on the input */
+    .stTextInput input {
+        font-size: 16px;
+    }
 }
